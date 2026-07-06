@@ -1,0 +1,11 @@
+# Нормализация line endings
+* text=auto eol=lf
+
+# Bat-файлы Windows
+*.bat text eol=crlf
+
+# Бинарники
+*.png binary
+*.jpg binary
+*.ico binary
+*.wasm binary
