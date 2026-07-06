@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+    tags: ['v*']
+  pull_request:
+    branches: [master, main]
+
+# Политика: не накапливаем параллельные сборки одной ветки.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ---- Проверка типов и сборка ----
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npx electron-vite build
+
+  # ---- Сборка установщиков (только для тегов) ----
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [check]
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build & package (${{ matrix.os }})
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            npm run build:win
+          elif [ "$RUNNER_OS" = "macOS" ]; then
+            npm run build:mac
+          else
+            npm run build:linux
+          fi
+        shell: bash
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: installer-${{ matrix.os }}
+          path: dist/
+          if-no-files-found: warn
+
+  # ---- Создаём GitHub Release ----
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [release]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            installer-windows-latest/**
+            installer-ubuntu-latest/**
+            installer-macos-latest/**
+          generate_release_notes: true
