@@ -2,8 +2,8 @@
 
 <div align="center">
 
-[![Version](https://img.shields.io/github/v/release/Ex0t1kemsg/radmin-lan-chat?style=flat&color=4f8cff)](https://github.com/Ex0t1kemsg/radmin-lan-chat/releases)
-[![CI](https://github.com/Ex0t1kemsg/radmin-lan-chat/actions/workflows/ci.yml/badge.svg)](https://github.com/Ex0t1kemsg/radmin-lan-chat/actions)
+[![Version](https://img.shields.io/github/v/release/Ex0t1ke/radmin-lan-chat?style=flat&color=4f8cff)](https://github.com/Ex0t1ke/radmin-lan-chat/releases)
+[![CI](https://github.com/Ex0t1ke/radmin-lan-chat/actions/workflows/ci.yml/badge.svg)](https://github.com/Ex0t1ke/radmin-lan-chat/actions)
 [![Electron](https://img.shields.io/badge/Electron-31.2-47848f?style=flat)](https://www.electronjs.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 

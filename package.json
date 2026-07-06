@@ -7,10 +7,10 @@
   "main": "./out/main/index.js",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Ex0t1kemsg/radmin-lan-chat.git"
+    "url": "https://github.com/Ex0t1ke/radmin-lan-chat.git"
   },
-  "bugs": "https://github.com/Ex0t1kemsg/radmin-lan-chat/issues",
-  "homepage": "https://Ex0t1kemsg.github.io/radmin-lan-chat",
+  "bugs": "https://github.com/Ex0t1ke/radmin-lan-chat/issues",
+  "homepage": "https://Ex0t1ke.github.io/radmin-lan-chat",
   "scripts": {
     "dev": "electron-vite dev",
     "build": "electron-vite build",
